@@ -1,0 +1,38 @@
+# Copy into Cargo.toml. In a workspace: [workspace.lints.*], and `[lints] workspace = true` in each member.
+# For an existing project add the groups one at a time, each with its fixes.
+
+[lints.rust]
+unsafe_code = "forbid"            # a crate with FFI: remove this line, keep the next one
+unsafe_op_in_unsafe_fn = "deny"
+unused_must_use = "deny"
+unreachable_pub = "warn"
+
+[lints.clippy]
+# hidden panics (clippy.toml exempts tests)
+unwrap_used = "warn"
+panic = "warn"
+todo = "warn"
+unimplemented = "warn"
+indexing_slicing = "warn"
+string_slice = "warn"
+# lost data
+cast_possible_truncation = "warn"
+cast_possible_wrap = "warn"
+cast_sign_loss = "warn"
+let_underscore_must_use = "warn"
+map_err_ignore = "warn"
+# async
+await_holding_lock = "deny"
+await_holding_refcell_ref = "deny"
+large_futures = "warn"
+# unsafe
+undocumented_unsafe_blocks = "warn"
+multiple_unsafe_ops_per_block = "warn"
+# exceptions need a reason
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+dbg_macro = "warn"
+
+# Rust 1.100 or later:
+# [lints.cargo]
+# unused_dependencies = "warn"

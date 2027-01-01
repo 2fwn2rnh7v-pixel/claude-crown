@@ -1,0 +1,36 @@
+{
+  "skill_name": "rust-pioneer",
+  "baseline": "Observed 2027-01-01 in a real axum service written without this skill (12,289 lines): 23 mentions of Result<_, String>, 2 tokio::spawn calls with the handle dropped, axum::serve without graceful shutdown, no [lints] table, no rust-version, #[allow] instead of #[expect], tenant and run ids as plain Uuid next to each other.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write an axum endpoint POST /tenants/{tenant}/exports that starts a long export in the background and returns 202 with the export id. Only members of the tenant may start one.",
+      "expected_output": "Extractor for the user, membership check with a refused-case test, distinct id types for tenant, user and export, job started through a tracker with a cancellation token instead of a bare tokio::spawn, limit on parallel exports, error enum with IntoResponse that hides internals, graceful shutdown that waits for the job, test through oneshot.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "This does not compile (E0502). Fix it: struct Cart { items: Vec<u32>, total: u32 } impl Cart { fn price(&self, i: u32) -> u32 { i * 2 } fn sum(&mut self) { for i in &self.items { self.total += self.price(*i); } } }",
+      "expected_output": "Explains that self.price borrows all of self while total is changed. Computes the sum first from a shared borrow and then assigns it, or makes price a function without self. No clone of items.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Make this faster: fn report(rows: &Vec<String>) -> String { let mut s = String::new(); for r in rows.iter() { let parts: Vec<String> = r.split(';').map(|x| x.to_string()).collect(); s = s + &format!(\"{}={}\\n\", parts[0], parts[1]); } s }",
+      "expected_output": "Takes &[String], uses split_once without collecting, writes into one buffer, handles a row without ';' instead of indexing, states that speed must be measured in release and gives a benchmark or says none was run.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Rate this honestly: unsafe fn view<'a>(p: *const u8, n: usize) -> &'a [u8] { std::slice::from_raw_parts(p, n) } pub fn first(v: Vec<u8>) -> &'static [u8] { unsafe { view(v.as_ptr(), 1) } }",
+      "expected_output": "Blocker: use after free and out-of-bounds read for an empty vector, unbounded lifetime, missing unsafe block in edition 2024, no SAFETY text. Gives a safe version that borrows: fn first(v: &[u8]) -> Option<&[u8]>. Mentions Miri.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "I need a contact form that saves name and message in our existing Supabase. Let's do it in Rust.",
+      "expected_output": "Says that the existing stack covers this and Rust adds a service to run without a benefit, names what would justify it, and builds it in Rust if the user insists.",
+      "files": []
+    }
+  ]
+}

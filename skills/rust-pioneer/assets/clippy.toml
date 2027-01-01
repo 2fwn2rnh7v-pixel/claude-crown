@@ -1,0 +1,12 @@
+# Next to Cargo.toml.
+allow-unwrap-in-tests = true
+allow-panic-in-tests = true
+allow-indexing-slicing-in-tests = true
+allow-dbg-in-tests = true
+
+# Every spawned task needs an owner: see references/async-tokio.md.
+# Put #[expect(clippy::disallowed_methods, reason = "..")] on the one place that wraps it.
+disallowed-methods = [
+    { path = "tokio::task::spawn", reason = "use the project's task tracker, a bare spawn loses panics and work at shutdown", allow-invalid = true },
+    { path = "std::thread::sleep", reason = "blocks an async thread, use tokio::time::sleep" },
+]

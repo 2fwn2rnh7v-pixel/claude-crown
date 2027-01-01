@@ -269,3 +269,12 @@ that overturn the usual assumptions: hero is 660px / image aspect, not 100vh; ho
 TDD per `writing-skills`: baseline subagent without the skill produced 1 CRITICAL / 21 HIGH (now
 `evals/fixtures/bad`); the same brief with the skill loaded is `evals/fixtures/good`. Installed 3x as
 before. Version 0.10.0.
+
+## Addendum 2027-01-01 (10) — `rust-pioneer`
+
+Owner-directed skill: shows the agent Rust's capabilities with examples. A capability map in `SKILL.md` points
+to eleven references. Every `rust` block in them is a doctest of `scripts/verify` (43 examples on Rust 1.96,
+one more on 1.101), so a stale example turns red instead of misleading. No regex scanner: clippy does that job,
+`assets/lints.toml` and `assets/clippy.toml` carry the configuration. Baseline: weak spots measured in
+`phoenix-ai` (stringly errors, detached tasks, no graceful shutdown, no lint table). Not tested with a fresh agent,
+because the owner wants no subagents. Installed 3x as before. Version 0.11.0.
